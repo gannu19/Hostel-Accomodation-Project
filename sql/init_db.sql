@@ -1,0 +1,32 @@
+CREATE DATABASE IF NOT EXISTS hostelease CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE hostelease;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(64) NOT NULL UNIQUE,
+    password_hash VARCHAR(128) NOT NULL,
+    role VARCHAR(32) NOT NULL,
+    full_name VARCHAR(128) NOT NULL,
+    email VARCHAR(128) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS rooms (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    room_number VARCHAR(32) NOT NULL UNIQUE,
+    capacity INT NOT NULL,
+    occupancy INT NOT NULL DEFAULT 0,
+    price_per_bed DOUBLE NOT NULL,
+    available TINYINT(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS bookings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    room_id INT NOT NULL,
+    start_date VARCHAR(32) NOT NULL,
+    end_date VARCHAR(32) NOT NULL,
+    status VARCHAR(32) NOT NULL DEFAULT 'active',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

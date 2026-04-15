@@ -1,0 +1,10 @@
+build/
+*.exe
+*.obj
+*.pdb
+*.log
+*.user
+*.suo
+*.vcxproj*
+*.iml
+.DS_Store
